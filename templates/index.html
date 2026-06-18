@@ -1,0 +1,90 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <!-- Левая колонка -->
+    <div class="col-md-8">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4">🏫 Школа № 42</h1>
+            <p class="lead">Добро пожаловать на официальный сайт нашей школы!</p>
+            <hr class="my-4">
+            <p>Мы гордимся нашими учениками и учителями. В школе созданы все условия для получения качественного образования.</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h2 class="text-primary">{{ students_count }}</h2>
+                            <p class="text-muted">Учеников</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h2 class="text-success">{{ teachers_count }}</h2>
+                            <p class="text-muted">Учителей</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h2 class="text-warning">5</h2>
+                            <p class="text-muted">Классов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Новости -->
+        <h2 class="mt-4">📰 Новости школы</h2>
+        <div class="row">
+            {% for event in events %}
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ event[1] }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ event[2] }}</h6>
+                        <p class="card-text">{{ event[3][:150] }}{% if event[3]|length > 150 %}...{% endif %}</p>
+                        <small class="text-muted">Ответственный: {{ event[4] or 'Не указан' }}</small>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">Новостей пока нет. Добавьте мероприятия в БД!</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Правая колонка -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5>ℹ️ Информация</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Адрес:</strong> г. Москва, ул. Школьная, д. 1</p>
+                <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+                <p><strong>Email:</strong> school42@edu.ru</p>
+                <p><strong>Директор:</strong> Иванова Елена Петровна</p>
+                <hr>
+                <p><strong>Режим работы:</strong></p>
+                <p>Пн-Пт: 8:00 - 18:00<br>
+                Сб: 9:00 - 14:00</p>
+            </div>
+        </div>
+        
+        {% if not current_user.is_authenticated %}
+        <div class="card mt-3">
+            <div class="card-body text-center">
+                <a href="/login" class="btn btn-primary btn-lg w-100">🔑 Войти</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

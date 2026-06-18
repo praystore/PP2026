@@ -1,0 +1,3 @@
+<component name="DependencyValidationManager">
+  <scope name="Без названия" pattern="file:templates/index.html||file:templates/base.html" />
+</component>

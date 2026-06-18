@@ -1,0 +1,29 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<h1>➕ Добавить учителя</h1>
+<form method="POST">
+    <div class="mb-3">
+        <label>Имя *</label>
+        <input type="text" name="first_name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Фамилия *</label>
+        <input type="text" name="last_name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Специализация</label>
+        <input type="text" name="specialization" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label>Телефон</label>
+        <input type="text" name="phone" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+    <a href="/teachers" class="btn btn-secondary">Назад</a>
+</form>
+{% endblock %}

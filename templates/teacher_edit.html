@@ -1,0 +1,29 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<h1>✏️ Редактировать учителя</h1>
+<form method="POST">
+    <div class="mb-3">
+        <label>Имя *</label>
+        <input type="text" name="first_name" class="form-control" value="{{ teacher[1] }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Фамилия *</label>
+        <input type="text" name="last_name" class="form-control" value="{{ teacher[2] }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Специализация</label>
+        <input type="text" name="specialization" class="form-control" value="{{ teacher[3] or '' }}">
+    </div>
+    <div class="mb-3">
+        <label>Телефон</label>
+        <input type="text" name="phone" class="form-control" value="{{ teacher[4] or '' }}">
+    </div>
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" value="{{ teacher[5] or '' }}">
+    </div>
+    <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+    <a href="/teachers" class="btn btn-secondary">Назад</a>
+</form>
+{% endblock %}
